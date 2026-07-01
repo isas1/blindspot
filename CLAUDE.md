@@ -22,7 +22,3 @@ chmod +x hooks/session-start.sh scripts/*.sh   # keep shell scripts executable
 The skill is a sensitive document — it handles distress and self-harm signals. Preserve the "Hard stop: distress" section's intent exactly: stop analyzing on distress, set the tool down on any self-harm signal. Do not turn those into scored or pattern-matched behaviors.
 
 The same applies to both files in `portable/` — they carry the identical hard stop, and the compact card is the easiest place to accidentally weaken it while trimming for length. `scripts/validate.sh` greps all three for the invariant, but the grep is a tripwire, not a guarantee: re-read the section after any edit.
-
-## Placeholders to fill before publishing
-
-Search for `<your-github-username>` and `<your name>` across `README.md`, `docs/`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, and `LICENSE`, and replace them.

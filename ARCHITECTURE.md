@@ -56,6 +56,6 @@ A 5-lens adversarial agent panel reviewed the portable files and docs: **safety 
 
 ## Open items
 
-- **Second review round not run** — fixes were applied after one panel round; a re-run of the same panel (script saved in the session's workflow dir; recreatable from the lens descriptions above) would confirm no fix introduced a regression. The validator passes and the hard-stop sections were re-read by hand.
+- **Second review round not run** — fixes were applied after one panel round; a re-run of the same panel (recreatable from the lens descriptions above) would confirm no fix introduced a regression. The validator passes and the hard-stop sections were re-read by hand.
 - **Platform limits unverified** — a research agent for current (2026) ChatGPT/Gemini/Copilot instruction-field limits died on a session limit. `docs/any-llm.md` hedges all numbers ("as of mid-2026, change without notice") and only hard-commits to the 8,000-char Custom GPT figure. Worth a quick re-verify before publishing.
 - **Live smoke test pending** — paste `portable/blindspot-prompt.md` at the end of a real session in ChatGPT/Gemini and confirm: check-in runs on paste, log block is fenced, no date guessed, dormancy holds when installed as standing instructions.

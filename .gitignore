@@ -16,4 +16,3 @@ node_modules/
 # The real file lives in ~/.claude/blindspot/sessions.md, not in this repo.
 sessions.md
 .last-nudge
-.last-checkin

@@ -8,7 +8,7 @@ All notable changes to this project are documented here. Format loosely follows
 ### Added
 - **Portable Blindspot** (`portable/`): the mirror for any LLM, no Claude Code
   required. Two self-contained versions — `blindspot-prompt.md` (full, fits a
-  Custom GPT instructions field) and `blindspot-compact.md` (~1.4k-char card for
+  Custom GPT instructions field) and `blindspot-compact.md` (~1.6k-char card for
   small custom-instruction fields). Memory becomes a user-kept log note: paste
   it in at check-in, copy the emitted fenced entry back out. Both versions
   preserve the evidence discipline, the strain tier, and the distress/self-harm

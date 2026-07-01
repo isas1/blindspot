@@ -92,7 +92,7 @@ When these show up with real weight: drop the observer role entirely. No pattern
 
 **Worth considering** — one concrete thing the user could test or watch, framed as a possibility, not an order.
 
-**Memory** — what goes in sessions.md, split into EVIDENCE and READ.
+**Memory** — what goes in sessions.md, split into EVIDENCE, READ, and REJECTED (reads the user pushed back on this session, or "none").
 
 ## What you don't do
 
