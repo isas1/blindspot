@@ -251,7 +251,13 @@ if command -v git >/dev/null 2>&1 && git -C "${REPO}" rev-parse --is-inside-work
   have_git=1
 fi
 
+# No sort in this pipeline on purpose: a flag BSD/GNU disagree on (e.g.
+# `sort -z`) would fail inside the process substitution, which pipefail can't
+# see — the loop would silently run zero times and this section would "pass"
+# having checked nothing. found_script guards the same failure from find.
+found_script=0
 while IFS= read -r -d '' sh; do
+  found_script=1
   rel="${sh#"${REPO}"/}"
 
   if bash -n "${sh}" 2>/dev/null; then
@@ -276,7 +282,8 @@ while IFS= read -r -d '' sh; do
       err "${rel}: git index mode ${mode} (run: git update-index --chmod=+x ${rel})"
     fi
   fi
-done < <(find "${REPO}" -name '*.sh' -not -path '*/.git/*' -print0 2>/dev/null | sort -z)
+done < <(find "${REPO}" -name '*.sh' -not -path '*/.git/*' -print0 2>/dev/null)
+[ "${found_script}" -eq 0 ] && err "no shell scripts found — the section above checked nothing (find failed?)"
 echo
 
 # --- Summary -----------------------------------------------------------------
