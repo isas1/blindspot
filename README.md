@@ -94,6 +94,8 @@ blindspot/
 ├── .claude-plugin/
 │   ├── plugin.json          # plugin manifest (skills + auto-discovered hooks)
 │   └── marketplace.json     # lets users add this repo as a marketplace
+├── .github/
+│   └── workflows/ci.yml     # CI: validator + hook tests (Linux/macOS) + shellcheck
 ├── skills/
 │   └── blindspot/
 │       └── SKILL.md         # the skill itself
@@ -107,6 +109,8 @@ blindspot/
 ├── scripts/
 │   ├── link-skill.sh        # local dev: symlink the skill into ~/.claude/skills
 │   └── validate.sh          # dependency-free sanity check of the plugin
+├── tests/
+│   └── test-session-start.sh # behavioral tests for the nudge hook's contract
 ├── examples/
 │   └── sessions-example.md  # what a populated log looks like
 ├── docs/
@@ -123,10 +127,11 @@ blindspot/
 ## Validate your changes
 
 ```bash
-bash scripts/validate.sh
+bash scripts/validate.sh            # plugin invariants, manifests, budgets
+bash tests/test-session-start.sh    # the nudge hook's behavioral contract
 ```
 
-Checks skill frontmatter, name/directory match, description length, JSON validity, hook executability, and the portable prompts (presence, size budgets, and that the self-harm hard-stop invariant is intact in all three versions of the mirror).
+The validator checks skill frontmatter (including that `/blindspot` stays manual-only), manifest consistency, JSON validity, script health and executable bits, and the three mirrors (skill + both portable prompts): presence, size budgets, and that the hard stop, strain tier, and EVIDENCE/READ/REJECTED discipline are intact in all three. The hook tests pin the nudge's contract: gated, reminder-only, and silent — never a visible error — no matter what state it finds. CI runs both plus shellcheck on every push and pull request, on Linux and macOS.
 
 ## License
 

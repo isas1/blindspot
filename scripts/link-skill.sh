@@ -31,8 +31,12 @@ while IFS= read -r -d '' skill_md; do
   name="$(basename "${src}")"
   target="${DEST}/${name}"
 
+  # Refuse to delete a real directory or file — it could be someone's own
+  # edited copy of the skill. Replacing an existing symlink is fine.
   if [ -e "${target}" ] && [ ! -L "${target}" ]; then
-    rm -rf "${target}"
+    echo "error: ${target} already exists and is not a symlink; refusing to overwrite it." >&2
+    echo "Move it aside (e.g. mv \"${target}\" \"${target}.bak\") and re-run." >&2
+    exit 1
   fi
   ln -sfn "${src}" "${target}"
   echo "linked ${name} -> ${src}"

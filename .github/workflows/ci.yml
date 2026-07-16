@@ -1,0 +1,47 @@
+# CI for the blindspot plugin.
+#
+# Enforces what CLAUDE.md asks for by hand before every commit — the plugin
+# validator (invariants, manifests, budgets, executable bits) and the
+# SessionStart hook's behavioral contract — plus shellcheck. Runs on macOS as
+# well as Linux because the scripts run on user machines, and BSD vs GNU
+# userland (awk, sed, find, date) is exactly the kind of drift that only
+# shows up there.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: validate & test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate plugin
+        run: bash scripts/validate.sh
+
+      - name: Test SessionStart hook contract
+        run: bash tests/test-session-start.sh
+
+  shellcheck:
+    name: shellcheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint shell scripts
+        run: shellcheck hooks/session-start.sh scripts/*.sh tests/*.sh

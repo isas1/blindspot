@@ -3,6 +3,39 @@
 All notable changes to this project are documented here. Format loosely follows
 [Keep a Changelog](https://keepachangelog.com/); this project uses [SemVer](https://semver.org/).
 
+## [0.3.1] — 2026-07-16
+
+### Added
+- CI (`.github/workflows/ci.yml`): runs the validator, the hook tests, and
+  shellcheck on every push and pull request, on Linux **and** macOS (the
+  scripts run on user machines, where BSD vs GNU userland drift shows up).
+- `tests/test-session-start.sh`: behavioral tests pinning the nudge hook's
+  contract — nudges once then gates, honors `BLINDSPOT_NUDGE=off` without
+  touching state, survives a corrupt or future-dated stamp, a non-numeric
+  `BLINDSPOT_INTERVAL_HOURS`, an unwritable `HOME`, and a machine without
+  `jq`, always with exit 0 and never a stray line of output.
+- `scripts/validate.sh` now also enforces: `disable-model-invocation: true`
+  stays in the skill frontmatter (manual-only by design); behavioral-sync
+  tripwires across all three mirrors (strain tier, EVIDENCE/READ discipline,
+  REJECTED field — alongside the existing hard-stop grep); manifest
+  consistency (plugin name ↔ marketplace entry, semver version, changelog
+  entry for the current version, `skills` path exists, hooks.json actually
+  wires `session-start.sh` via `${CLAUDE_PLUGIN_ROOT}`); and script health
+  (`bash -n`, plus the *git index* mode must be 100755 — a locally
+  executable file committed as 100644 still ships broken).
+
+### Changed
+- `hooks/session-start.sh` hardened around its "never noisy" contract: an
+  unwritable `HOME`, a non-numeric `BLINDSPOT_INTERVAL_HOURS`, or a stamp
+  written in the future (clock change) now degrade to a silent exit 0
+  instead of a visible hook error at session start. A future-dated stamp
+  self-heals; if the stamp can't be written the nudge is skipped rather
+  than firing every session.
+- `scripts/link-skill.sh` refuses to overwrite an existing
+  `~/.claude/skills/blindspot` that is a real directory or file (it could
+  be someone's own edited copy) instead of silently `rm -rf`-ing it;
+  replacing an existing symlink still works.
+
 ## [0.3.0] — 2026-06-10
 
 ### Added
